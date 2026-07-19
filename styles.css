@@ -339,20 +339,39 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   height: 100vh; height: 100svh; min-height: 720px; padding: calc(var(--header-height) + 18px) clamp(12px, 2vw, 30px) 18px;
   align-items: stretch; overflow: visible;
 }
-.signal-hero .machine-stage { position: relative; width: 100%; height: 100%; min-height: 0; display: block; margin: 0; }
-.signal-hero .quantum-computer {
-  width: 100%; height: 100%; padding: 12px 14px 14px; display: flex; flex-direction: column;
-  border-radius: 26px 26px 34px 34px; background: #252d2e;
-  transform: none; box-shadow: 16px 22px 0 rgba(0,0,0,.22), 0 38px 100px rgba(0,0,0,.56), 0 0 64px rgba(216,43,114,.12);
+.signal-hero .machine-stage {
+  position: relative; width: 100%; height: 100%; min-height: 0; display: flex; align-items: stretch; margin: 0;
+  padding-right: clamp(56px, 6.5vw, 102px);
 }
-.signal-hero .computer-crown { min-height: 34px; padding: 0 10px; flex: 0 0 auto; }
+.signal-hero .quantum-computer {
+  position: relative; isolation: isolate; z-index: 2; width: auto; max-width: 100%; height: 100%; aspect-ratio: 1.48; margin: 0 auto; padding: 13px 16px 16px; display: flex; flex-direction: column;
+  border: 2px solid rgba(255,255,255,.16); border-radius: 34px 28px 42px 38px; background: #24292a;
+  transform: none; box-shadow: 18px 25px 0 rgba(0,0,0,.3), 0 44px 110px rgba(0,0,0,.62), 0 0 64px rgba(216,43,114,.1);
+}
+.signal-hero .quantum-computer::before {
+  content: ""; position: absolute; z-index: -1; top: 5%; right: clamp(-92px, -6vw, -58px); bottom: 7%; width: clamp(76px, 7.5vw, 118px);
+  border: 2px solid rgba(255,255,255,.09); border-left: 0; border-radius: 0 92px 72px 0; background: #181d1e;
+  box-shadow: 26px 16px 0 rgba(0,0,0,.18), inset -16px 0 28px rgba(0,0,0,.3); transform: skewY(2deg);
+}
+.signal-hero .computer-crown {
+  min-height: 38px; padding: 0 14px; flex: 0 0 auto; border-bottom: 1px solid rgba(0,0,0,.38);
+  color: rgba(194,203,203,.46);
+}
 .signal-hero .computer-bezel {
-  flex: 1 1 auto; min-height: 0; display: flex; padding: clamp(10px, 1.4vw, 18px); border-radius: 22px;
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex; padding: clamp(20px, 2.25vw, 34px);
+  border: 2px solid rgba(255,255,255,.08); border-radius: 26px 24px 34px 32px; background: #111516;
+  box-shadow: inset 0 0 0 9px #1b2021, inset 0 0 44px rgba(0,0,0,.78);
+}
+.signal-hero .computer-bezel::after {
+  content: ""; position: absolute; z-index: 4; top: 11%; left: 8%; width: 27%; height: 36%; pointer-events: none;
+  border-radius: 48% 18% 60% 24%; background: rgba(255,255,255,.028); transform: skewX(-14deg) rotate(-4deg);
 }
 .signal-hero .computer-screen {
   width: 100%; min-height: 0; height: auto; padding: clamp(22px, 3vw, 44px); display: flex; flex-direction: column;
-  border-radius: 34px / 24px;
+  border: 3px solid #050708; border-radius: 68px / 46px; background: #070a0b;
+  box-shadow: inset 0 0 0 2px rgba(240,107,160,.15), inset 0 0 88px rgba(0,0,0,.7), 0 8px 14px rgba(0,0,0,.74);
 }
+.signal-hero .computer-screen::after { inset: 6px; border-radius: 60px / 40px; border-color: rgba(255,255,255,.05); box-shadow: inset 0 0 78px rgba(194,203,203,.025); }
 .console-boot {
   position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: clamp(28px, 6vw, 90px);
   border-radius: inherit; background: #fff; opacity: 0; visibility: hidden; pointer-events: none;
@@ -399,16 +418,24 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
 }
 .signal-hero .screen-meter { position: static; height: 20px; flex: 0 0 auto; }
 .signal-hero .computer-controls {
-  flex: 0 0 68px; min-height: 68px; display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 24px;
-  align-items: center; padding: 10px 10px 0;
+  flex: 0 0 98px; min-height: 98px; display: grid; grid-template-columns: 92px minmax(220px, 1fr) auto auto auto; gap: 18px;
+  align-items: center; padding: 13px 12px 0; border-top: 1px solid rgba(255,255,255,.06);
 }
+.signal-hero .computer-speaker { display: grid; grid-template-columns: repeat(8, 4px); gap: 5px; align-content: center; justify-content: center; }
+.signal-hero .computer-speaker span { width: 4px; height: 4px; border-radius: 50%; background: #080b0c; box-shadow: inset 0 1px rgba(255,255,255,.08); }
+.tv-deck { min-width: 190px; display: grid; grid-template-columns: minmax(150px, 1fr) auto; gap: 10px; align-items: center; }
+.tv-cassette-slot { height: 34px; display: grid; place-items: center; border: 2px solid #090c0d; border-radius: 5px 5px 10px 10px; background: #171c1d; box-shadow: inset 0 4px 9px rgba(0,0,0,.55); }
+.tv-cassette-slot b { color: rgba(194,203,203,.34); font: 600 8px/1 var(--font-ui); letter-spacing: .14em; text-transform: lowercase; }
+.tv-deck-buttons { display: flex; gap: 5px; }
+.tv-deck-buttons i { width: 14px; height: 24px; border: 1px solid rgba(255,255,255,.08); border-radius: 3px; background: #111617; box-shadow: 0 2px 0 rgba(0,0,0,.5); }
 .computer-output { display: flex; justify-self: start; align-items: center; gap: 12px; color: var(--text-muted); font: 600 9px/1 var(--font-ui); letter-spacing: .13em; text-transform: lowercase; }
 .computer-output > span { display: flex; gap: 7px; }
 .computer-output i { width: 18px; height: 10px; border: 2px solid #080b0c; border-radius: 3px 3px 7px 7px; background: #1a2020; }
 .signal-hero .computer-id { display: grid; }
 .signal-hero .signal-remote {
-  position: absolute; z-index: 7; top: auto; right: auto; bottom: 9px; left: 50%; width: min(310px, 34vw); padding: 10px 12px;
-  transform: translateX(-50%); border-radius: 14px; box-shadow: 9px 12px 0 rgba(0,0,0,.2), 0 20px 44px rgba(0,0,0,.44);
+  position: absolute; z-index: 7; top: auto; right: -6px; bottom: 120px; left: auto; width: min(230px, 23vw); padding: 12px;
+  transform: rotate(3deg); border: 2px solid rgba(255,255,255,.13); border-radius: 18px 18px 24px 24px;
+  background: #202627; box-shadow: 13px 18px 0 rgba(0,0,0,.25), 0 24px 50px rgba(0,0,0,.5);
 }
 .signal-hero .signal-remote::after { display: none; }
 .signal-hero .remote-head { margin-bottom: 7px; }
@@ -424,6 +451,8 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
 .remote-channel-status { min-width: 0; display: grid; place-content: center; gap: 4px; text-align: center; border: 1px solid rgba(240,107,160,.25); border-radius: 10px; background: #0d1112; }
 .remote-channel-status span { color: var(--text-muted); font: 600 8px/1 var(--font-ui); letter-spacing: .13em; text-transform: lowercase; }
 .remote-channel-status strong { overflow: hidden; color: #fff; font: 700 11px/1.1 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.tv-feet { position: absolute; z-index: -1; left: 9%; right: 9%; bottom: -16px; display: flex; justify-content: space-between; pointer-events: none; }
+.tv-feet span { width: 88px; height: 22px; border-radius: 0 0 14px 14px; background: #111617; box-shadow: 0 8px 10px rgba(0,0,0,.38); }
 .signal-hero.is-off .console-screen-content, .signal-hero.is-off .console-logo,
 .signal-hero.is-off .screen-access, .signal-hero.is-off .terminal-intelligence, .signal-hero.is-off .screen-bottom-bar { opacity: 0; transform: translateY(5px); }
 .signal-hero.is-off .computer-screen::before {
@@ -459,12 +488,31 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .terminal-screen-grid { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 28px; }
   .signal-hero .computer-screen h1 { font-size: clamp(38px, 5.7vw, 62px); }
   .terminal-evidence div { min-height: 88px; padding: 14px; }
-  .signal-hero .signal-remote { width: min(300px, 42vw); }
+  .signal-hero .computer-controls { grid-template-columns: 86px minmax(210px, 1fr) auto auto; }
+  .signal-hero .computer-output { display: none; }
+  .signal-hero .signal-remote { width: min(220px, 24vw); }
+}
+@media (max-height: 850px) and (min-width: 781px) {
+  .signal-hero .computer-bezel { padding: 15px 18px; }
+  .signal-hero .computer-screen { padding: 22px 28px; }
+  .signal-hero .console-logo { width: 105px; height: 39px; }
+  .terminal-screen-grid { gap: 30px; padding: 14px 0 10px; }
+  .signal-hero .console-screen-content { margin-top: 16px; }
+  .signal-hero .computer-screen h1 { font-size: clamp(38px, 4.3vw, 58px); }
+  .signal-hero .computer-screen p { margin-top: 12px; font-size: 14px; }
+  .screen-access { padding-top: 12px; }
+  .terminal-evidence { margin-top: 12px; }
+  .terminal-evidence div { min-height: 70px; padding: 10px 12px; }
+  .terminal-evidence strong { font-size: 28px; }
+  .terminal-sectors { margin-top: 10px; }
+  .signal-hero .computer-controls { min-height: 80px; flex-basis: 80px; }
+  .signal-hero .signal-remote { bottom: 98px; }
 }
 @media (max-width: 780px) {
   .signal-hero { height: auto; min-height: 100svh; padding: calc(var(--header-height) + 12px) 8px 0; }
-  .signal-hero .machine-stage { min-height: calc(100svh - var(--header-height) - 12px); padding-bottom: 84px; }
+  .signal-hero .machine-stage { min-height: calc(100svh - var(--header-height) - 12px); padding-right: 0; padding-bottom: 84px; }
   .signal-hero .quantum-computer { min-height: 720px; padding: 8px 8px 10px; border-radius: 20px 20px 26px 26px; }
+  .signal-hero .quantum-computer::before { display: none; }
   .signal-hero .computer-bezel { padding: 9px; }
   .signal-hero .computer-screen { padding: 20px; border-radius: 26px / 19px; }
   .terminal-screen-grid { grid-template-columns: 1fr; gap: 16px; padding: 16px 0 10px; }
@@ -482,10 +530,14 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .terminal-evidence strong { font-size: 23px; }
   .terminal-evidence span { font-size: 8px; }
   .screen-bottom-bar { display: none; }
-  .signal-hero .computer-controls { grid-template-columns: 1fr auto auto; min-height: 58px; flex-basis: 58px; }
+  .signal-hero .computer-controls { grid-template-columns: 72px minmax(150px, 1fr) auto; gap: 10px; min-height: 66px; flex-basis: 66px; }
   .signal-hero .computer-output { display: none; }
-  .signal-hero .computer-id { display: grid; }
+  .signal-hero .computer-id { display: none; }
+  .tv-deck { min-width: 0; grid-template-columns: 1fr; }
+  .tv-deck-buttons { display: none; }
   .signal-hero .signal-remote { left: 10px; right: 10px; bottom: 2px; width: auto; transform: none; }
+  .tv-feet { left: 12%; right: 12%; }
+  .tv-feet span { width: 58px; }
   .signal-flow-section { padding-top: 150px; }
   .signal-flow-heading { padding-right: 42px; }
   .signal-flow-heading .heading { font-size: clamp(32px, 10vw, 46px); }
@@ -497,7 +549,8 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .signal-hero .computer-screen { padding: 17px; }
   .signal-hero .computer-screen h1 { font-size: clamp(32px, 9.7vw, 41px); }
   .signal-hero .computer-screen p { font-size: 13px; }
-  .signal-hero .computer-id { display: none; }
+  .signal-hero .computer-controls { grid-template-columns: minmax(0, 1fr) auto; }
+  .signal-hero .computer-speaker { display: none; }
   .signal-hero .signal-remote { padding: 9px; }
   .console-arrow { min-height: 42px; }
 }
