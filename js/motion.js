@@ -714,29 +714,29 @@
     var consoleCopy = {
       startup: {
         kicker: "startup channel",
-        heading: "Get inside the value chain.",
-        copy: "Bring working technology. Leave with field evidence, partner context, and a clearer path to commercial deployment.",
+        heading: "Your route into industry starts with a real use case.",
+        copy: "Quantum-hub connects ready startups with operational needs, then turns the match into field evidence built for a real decision.",
         status: "signal live",
         readout: "01"
       },
       partner: {
         kicker: "partner channel",
-        heading: "Turn a live need into proof.",
-        copy: "Start with the operational problem. Quantum scouts the fit, scopes the POC, and coordinates the evidence.",
+        heading: "Turn an operational need into field evidence.",
+        copy: "Start with the constraint. We scout the fit, align the owners, scope the POC, and coordinate evidence your team can use.",
         status: "scouting ready",
         readout: "02"
       },
       poc: {
         kicker: "POC channel",
-        heading: "Test before you scale.",
-        copy: "Define the site, owners, and success criteria—then run a field test built for a real decision.",
+        heading: "Test the fit before you scale.",
+        copy: "Define the site, owners, and success criteria—then run a practical field test built to support a real decision.",
         status: "field mode",
         readout: "03"
       },
       network: {
         kicker: "network channel",
-        heading: "Four partners. One connected route.",
-        copy: "Move across Automotive, Logistics, Industry 4.0, and Energy through one practical innovation team.",
+        heading: "One practical route across four industries.",
+        copy: "Reach Automotive, Logistics, Industry 4.0, and Energy through four corporate partners and one connected innovation team.",
         status: "network linked",
         readout: "04"
       }
@@ -768,6 +768,114 @@
         screenStatus.textContent = activeContent ? activeContent.status : "signal live";
       }
     });
+  }
+
+  /* Curved signal cables move left to right behind the process information. */
+  var cableStage = document.querySelector("[data-cable-flow]");
+  if (cableStage) {
+    var cableCanvas = cableStage.querySelector("canvas");
+    var cableContext = cableCanvas && cableCanvas.getContext("2d");
+    var cableWidth = 0;
+    var cableHeight = 0;
+    var cableVisible = true;
+    var cableRunning = false;
+    var cableFrame = 0;
+    var cableLanes = [0.20, 0.34, 0.49, 0.64, 0.79];
+
+    function sizeCableCanvas() {
+      if (!cableContext) return;
+      var rect = cableStage.getBoundingClientRect();
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      cableWidth = Math.max(1, rect.width);
+      cableHeight = Math.max(1, rect.height);
+      cableCanvas.width = Math.round(cableWidth * ratio);
+      cableCanvas.height = Math.round(cableHeight * ratio);
+      cableCanvas.style.width = cableWidth + "px";
+      cableCanvas.style.height = cableHeight + "px";
+      cableContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      drawCableFlow(0);
+    }
+
+    function traceCable(lane) {
+      var startY = cableHeight * cableLanes[lane];
+      var turn = lane % 2 === 0 ? 1 : -1;
+      cableContext.beginPath();
+      cableContext.moveTo(-50, startY);
+      cableContext.bezierCurveTo(
+        cableWidth * 0.13, startY + turn * cableHeight * 0.16,
+        cableWidth * 0.27, startY - turn * cableHeight * 0.20,
+        cableWidth * 0.43, startY + turn * cableHeight * 0.04
+      );
+      cableContext.bezierCurveTo(
+        cableWidth * 0.58, startY + turn * cableHeight * 0.23,
+        cableWidth * 0.72, startY - turn * cableHeight * 0.18,
+        cableWidth * 0.84, startY + turn * cableHeight * 0.02
+      );
+      cableContext.bezierCurveTo(
+        cableWidth * 0.91, startY + turn * cableHeight * 0.10,
+        cableWidth * 0.97, startY - turn * cableHeight * 0.08,
+        cableWidth + 50, startY
+      );
+    }
+
+    function drawCableFlow(time) {
+      if (!cableContext) return;
+      cableContext.clearRect(0, 0, cableWidth, cableHeight);
+      cableLanes.forEach(function (_, lane) {
+        traceCable(lane);
+        cableContext.setLineDash([]);
+        cableContext.lineWidth = lane === 2 ? 2.5 : 2;
+        cableContext.strokeStyle = lane === 2 ? "rgba(240,107,160,.25)" : "rgba(194,203,203,.18)";
+        cableContext.shadowBlur = 0;
+        cableContext.stroke();
+
+        traceCable(lane);
+        var gap = 1080 + lane * 170;
+        cableContext.setLineDash([58 + lane * 7, gap]);
+        cableContext.lineDashOffset = -((time * (0.075 + lane * 0.007) + lane * 250) % (gap + 100));
+        cableContext.lineWidth = 7;
+        cableContext.strokeStyle = "rgba(216,43,114,.14)";
+        cableContext.shadowColor = "rgba(216,43,114,.75)";
+        cableContext.shadowBlur = 16;
+        cableContext.stroke();
+
+        traceCable(lane);
+        cableContext.lineWidth = 2;
+        cableContext.strokeStyle = "rgba(240,107,160,.92)";
+        cableContext.shadowBlur = 7;
+        cableContext.stroke();
+      });
+      cableContext.setLineDash([]);
+      cableContext.shadowBlur = 0;
+    }
+
+    function runCableFlow(time) {
+      drawCableFlow(time);
+      if (cableVisible && !reduced) cableFrame = window.requestAnimationFrame(runCableFlow);
+      else cableRunning = false;
+    }
+
+    function startCableFlow() {
+      if (reduced || cableRunning || !cableVisible) return;
+      cableRunning = true;
+      cableFrame = window.requestAnimationFrame(runCableFlow);
+    }
+
+    sizeCableCanvas();
+    if ("ResizeObserver" in window) new ResizeObserver(sizeCableCanvas).observe(cableStage);
+    else window.addEventListener("resize", sizeCableCanvas);
+
+    if (!reduced && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        cableVisible = entries[0].isIntersecting;
+        if (cableVisible) startCableFlow();
+        else if (cableFrame) {
+          window.cancelAnimationFrame(cableFrame);
+          cableRunning = false;
+        }
+      }, { rootMargin: "200px 0px" }).observe(cableStage);
+    }
+    startCableFlow();
   }
 
   /* Language selector with real flag assets */
