@@ -637,7 +637,7 @@
     menuButton.setAttribute("aria-label", t("Open menu"));
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-controls", "site-menu");
-    menuButton.innerHTML = '<span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>';
+    menuButton.innerHTML = '<span class="menu-label">Menu</span><span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>';
     headerContainer.appendChild(menuButton);
 
     var overlay = document.createElement("div");
@@ -661,7 +661,7 @@
         return '<a href="' + link[1] + '"' + (current ? ' aria-current="page"' : "") + '>' + t(link[0]) + "</a>";
       }).join("") +
       '</nav><a class="btn btn--primary" href="contact.html">' + t("Start a conversation") + "</a></div>" +
-      '<button class="close-btn" type="button" aria-label="' + t("Close menu") + '"><i data-lucide="x" style="width:26px;height:26px;"></i></button>';
+      '<button class="close-btn" type="button" aria-label="' + t("Close menu") + '"><span>' + t("Close") + '</span><i class="close-mark" aria-hidden="true"></i></button>';
     document.body.appendChild(overlay);
     var closeMenuButton = overlay.querySelector(".close-btn");
     var menuFocusable = overlay.querySelectorAll("a, button");
@@ -701,24 +701,44 @@
     });
   }
 
-  /* The hero console switches between the two audiences and can be paused. */
+  /* The physical hero terminal switches between four working channels. */
   var quantumConsole = document.querySelector("[data-quantum-console]");
   if (quantumConsole) {
     var powerButton = quantumConsole.querySelector("[data-console-power]");
     var modeButtons = quantumConsole.querySelectorAll("[data-console-mode]");
     var screenKicker = quantumConsole.querySelector("[data-console-kicker]");
+    var screenStatus = quantumConsole.querySelector("[data-console-status]");
     var screenHeading = quantumConsole.querySelector("[data-console-heading]");
     var screenCopy = quantumConsole.querySelector("[data-console-copy]");
+    var remoteReadout = quantumConsole.querySelector("[data-remote-readout]");
     var consoleCopy = {
       startup: {
-        kicker: "startup signal",
+        kicker: "startup channel",
         heading: "Get inside the value chain.",
-        copy: "Bring working technology. Leave with field evidence, partner context, and a clearer path to commercial deployment."
+        copy: "Bring working technology. Leave with field evidence, partner context, and a clearer path to commercial deployment.",
+        status: "signal live",
+        readout: "01"
       },
       partner: {
-        kicker: "partner signal",
+        kicker: "partner channel",
         heading: "Turn a live need into proof.",
-        copy: "Start with the operational problem. Quantum scouts the fit, scopes the POC, and coordinates the evidence."
+        copy: "Start with the operational problem. Quantum scouts the fit, scopes the POC, and coordinates the evidence.",
+        status: "scouting ready",
+        readout: "02"
+      },
+      poc: {
+        kicker: "POC channel",
+        heading: "Test before you scale.",
+        copy: "Define the site, owners, and success criteria—then run a field test built for a real decision.",
+        status: "field mode",
+        readout: "03"
+      },
+      network: {
+        kicker: "network channel",
+        heading: "Four partners. One connected route.",
+        copy: "Move across Automotive, Logistics, Industry 4.0, and Energy through one practical innovation team.",
+        status: "network linked",
+        readout: "04"
       }
     };
     modeButtons.forEach(function (button) {
@@ -730,14 +750,23 @@
         powerButton.setAttribute("aria-pressed", "true");
         modeButtons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
         screenKicker.textContent = content.kicker;
+        screenStatus.textContent = content.status;
         screenHeading.textContent = content.heading;
         screenCopy.textContent = content.copy;
+        remoteReadout.textContent = content.readout;
+        powerButton.setAttribute("aria-label", "Turn Quantum terminal off");
       });
     });
     powerButton.addEventListener("click", function () {
       var isOff = quantumConsole.classList.toggle("is-off");
       powerButton.setAttribute("aria-pressed", String(!isOff));
-      powerButton.setAttribute("aria-label", isOff ? "Resume Quantum signal" : "Pause Quantum signal");
+      powerButton.setAttribute("aria-label", isOff ? "Turn Quantum terminal on" : "Turn Quantum terminal off");
+      if (isOff) screenStatus.textContent = "power down";
+      else {
+        var activeMode = quantumConsole.querySelector('[data-console-mode][aria-pressed="true"]');
+        var activeContent = activeMode && consoleCopy[activeMode.getAttribute("data-console-mode")];
+        screenStatus.textContent = activeContent ? activeContent.status : "signal live";
+      }
     });
   }
 

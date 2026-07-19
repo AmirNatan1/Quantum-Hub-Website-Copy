@@ -54,12 +54,24 @@
 <main>
 
 <!-- 1 · SIGNAL STORY — an interactive gateway for startups and partner teams. -->
-<div class="page-signal" aria-hidden="true">
-  <span class="signal-charge"></span>
-  <span class="signal-label">need</span>
-  <span class="signal-label">match</span>
-  <span class="signal-label">POC</span>
-  <span class="signal-label">scale</span>
+<div class="page-cable-network" aria-hidden="true">
+  <div class="cable-bundle cable-bundle--left">
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+  </div>
+  <div class="cable-bundle cable-bundle--right">
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+    <span class="story-cable"><i class="cable-current"></i></span>
+  </div>
+  <span class="cable-story-label cable-story-label--need"><b>01</b> operational need</span>
+  <span class="cable-story-label cable-story-label--scout"><b>02</b> global scouting</span>
+  <span class="cable-story-label cable-story-label--match"><b>03</b> partner match</span>
+  <span class="cable-story-label cable-story-label--proof"><b>04</b> field POC</span>
+  <span class="cable-story-label cable-story-label--scale"><b>05</b> scale what works</span>
 </div>
 <section class="hero signal-hero">
   <div class="container signal-hero-grid">
@@ -82,28 +94,52 @@
       </div>
     </div>
 
-    <div class="console-wrap reveal" data-quantum-console>
-      <div class="quantum-console">
-        <div class="console-topbar">
-          <span>quantum signal console</span>
-          <button class="console-power" type="button" data-console-power aria-label="Pause Quantum signal" aria-pressed="true"><i data-lucide="power" aria-hidden="true"></i></button>
+    <div class="machine-stage reveal" data-quantum-console>
+      <div class="quantum-computer">
+        <div class="computer-crown" aria-hidden="true">
+          <span>QH / INDUSTRY TERMINAL 01</span>
+          <span class="computer-vents"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
-        <div class="console-screen">
-          <div class="console-screen-content">
+        <div class="computer-bezel">
+          <div class="computer-screen" aria-live="polite">
+            <div class="screen-status"><span data-console-kicker>startup channel</span><span data-console-status>signal live</span></div>
             <img class="console-logo" src="assets/quantum-logo.svg" alt="Quantum-hub">
-            <span class="console-kicker" data-console-kicker>startup signal</span>
-            <h2 data-console-heading>Get inside the value chain.</h2>
-            <p data-console-copy>Bring working technology. Leave with field evidence, partner context, and a clearer path to commercial deployment.</p>
+            <div class="console-screen-content">
+              <h2 data-console-heading>Get inside the value chain.</h2>
+              <p data-console-copy>Bring working technology. Leave with field evidence, partner context, and a clearer path to commercial deployment.</p>
+            </div>
+            <div class="screen-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           </div>
-          <div class="console-modes" aria-label="Choose a Quantum signal">
-            <button class="console-mode" type="button" data-console-mode="startup" aria-pressed="true">Startup</button>
-            <button class="console-mode" type="button" data-console-mode="partner" aria-pressed="false">Partner</button>
-          </div>
+        </div>
+        <div class="computer-controls">
+          <div class="computer-speaker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="computer-id"><strong>QUANTUM</strong><span>proof engine</span></div>
+          <button class="console-power" type="button" data-console-power aria-label="Turn Quantum terminal off" aria-pressed="true"><i data-lucide="power" aria-hidden="true"></i><span>Power</span></button>
+        </div>
+        <div class="computer-ports" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="computer-keyboard" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span class="key-space"></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="signal-remote" aria-label="Quantum terminal remote control">
+        <div class="remote-head"><span>Signal remote</span><b data-remote-readout>01</b></div>
+        <div class="remote-modes">
+          <button class="console-mode" type="button" data-console-mode="startup" aria-pressed="true"><span>01</span>Startup</button>
+          <button class="console-mode" type="button" data-console-mode="partner" aria-pressed="false"><span>02</span>Partner</button>
+          <button class="console-mode" type="button" data-console-mode="poc" aria-pressed="false"><span>03</span>POC</button>
+          <button class="console-mode" type="button" data-console-mode="network" aria-pressed="false"><span>04</span>Network</button>
         </div>
       </div>
-      <div class="console-stand" aria-hidden="true"></div>
-      <div class="console-base" aria-hidden="true"></div>
-      <div class="console-cables" aria-hidden="true"><span class="console-cable"></span><span class="console-cable"></span><span class="console-cable"></span></div>
+
+      <div class="machine-wire-bundle" aria-hidden="true">
+        <span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span>
+        <span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span>
+        <span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span><span class="machine-wire"><i></i></span>
+      </div>
     </div>
   </div>
 </section>
