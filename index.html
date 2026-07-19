@@ -54,7 +54,7 @@
 <main>
 
 <!-- 1 · FULL-VIEWPORT TERMINAL — the computer is the entire opening experience. -->
-<section class="hero signal-hero" data-quantum-console>
+<section class="hero signal-hero is-booting" data-quantum-console>
   <div class="machine-stage">
     <div class="quantum-computer">
       <div class="computer-crown">
@@ -64,18 +64,17 @@
 
       <div class="computer-bezel">
         <div class="computer-screen">
+          <div class="console-boot" data-console-boot aria-hidden="true">
+            <img src="assets/quantum-logo.svg" alt="">
+          </div>
           <div class="screen-status"><span data-console-kicker>startup channel</span><span data-console-status>signal live</span></div>
 
           <div class="terminal-screen-grid">
             <div class="terminal-message">
               <img class="console-logo" src="assets/quantum-logo.svg" alt="Quantum-hub">
-              <div class="console-screen-content" aria-live="polite">
+              <div class="console-screen-content" id="quantum-channel-content" aria-live="polite">
                 <h1 class="display-xl" data-console-heading>Your route into industry starts with a real use case.</h1>
                 <p data-console-copy>Quantum-hub connects ready startups with operational needs, then turns the match into field evidence built for a real decision.</p>
-              </div>
-              <div class="signal-actions">
-                <a class="btn btn--primary" href="spark.html">Find your route in</a>
-                <a class="btn btn--outline" href="pocs.html">See how POCs work</a>
               </div>
               <div class="screen-access">
                 <span>Industry access through</span>
@@ -118,12 +117,11 @@
     </div>
 
     <div class="signal-remote" aria-label="Quantum terminal remote control">
-      <div class="remote-head"><span>Signal remote</span><b data-remote-readout>01</b></div>
-      <div class="remote-modes">
-        <button class="console-mode" type="button" data-console-mode="startup" aria-pressed="true"><span>01</span>Startup</button>
-        <button class="console-mode" type="button" data-console-mode="partner" aria-pressed="false"><span>02</span>Partner</button>
-        <button class="console-mode" type="button" data-console-mode="poc" aria-pressed="false"><span>03</span>POC</button>
-        <button class="console-mode" type="button" data-console-mode="network" aria-pressed="false"><span>04</span>Network</button>
+      <div class="remote-head"><span>Channel control</span><b data-remote-readout>01 / 04</b></div>
+      <div class="remote-arrows">
+        <button class="console-arrow" type="button" data-console-step="-1" aria-label="Previous channel" aria-controls="quantum-channel-content" disabled><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+        <div class="remote-channel-status"><span>channel</span><strong data-remote-channel>Startup</strong></div>
+        <button class="console-arrow" type="button" data-console-step="1" aria-label="Next channel" aria-controls="quantum-channel-content" disabled><i data-lucide="arrow-right" aria-hidden="true"></i></button>
       </div>
     </div>
   </div>

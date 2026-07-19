@@ -701,73 +701,117 @@
     });
   }
 
-  /* The physical hero terminal switches between four working channels. */
+  /* The physical hero terminal cycles through four link-free channels. */
   var quantumConsole = document.querySelector("[data-quantum-console]");
   if (quantumConsole) {
     var powerButton = quantumConsole.querySelector("[data-console-power]");
-    var modeButtons = quantumConsole.querySelectorAll("[data-console-mode]");
+    var channelButtons = quantumConsole.querySelectorAll("[data-console-step]");
     var screenKicker = quantumConsole.querySelector("[data-console-kicker]");
     var screenStatus = quantumConsole.querySelector("[data-console-status]");
     var screenHeading = quantumConsole.querySelector("[data-console-heading]");
     var screenCopy = quantumConsole.querySelector("[data-console-copy]");
     var remoteReadout = quantumConsole.querySelector("[data-remote-readout]");
+    var remoteChannel = quantumConsole.querySelector("[data-remote-channel]");
+    var bootLayer = quantumConsole.querySelector("[data-console-boot]");
+    var channelOrder = ["startup", "partner", "poc", "network"];
+    var currentChannel = 0;
+    var bootHoldTimer = 0;
+    var bootFinishTimer = 0;
     var consoleCopy = {
       startup: {
+        label: "Startup",
         kicker: "startup channel",
         heading: "Your route into industry starts with a real use case.",
         copy: "Quantum-hub connects ready startups with operational needs, then turns the match into field evidence built for a real decision.",
-        status: "signal live",
-        readout: "01"
+        status: "signal live"
       },
       partner: {
+        label: "Partner",
         kicker: "partner channel",
         heading: "Turn an operational need into field evidence.",
         copy: "Start with the constraint. We scout the fit, align the owners, scope the POC, and coordinate evidence your team can use.",
-        status: "scouting ready",
-        readout: "02"
+        status: "scouting ready"
       },
       poc: {
+        label: "POC",
         kicker: "POC channel",
         heading: "Test the fit before you scale.",
         copy: "Define the site, owners, and success criteria—then run a practical field test built to support a real decision.",
-        status: "field mode",
-        readout: "03"
+        status: "field mode"
       },
       network: {
+        label: "Network",
         kicker: "network channel",
         heading: "One practical route across four industries.",
         copy: "Reach Automotive, Logistics, Industry 4.0, and Energy through four corporate partners and one connected innovation team.",
-        status: "network linked",
-        readout: "04"
+        status: "network linked"
       }
     };
-    modeButtons.forEach(function (button) {
+
+    function setChannelControlsDisabled(disabled) {
+      channelButtons.forEach(function (button) { button.disabled = disabled; });
+    }
+
+    function renderChannel(index) {
+      currentChannel = (index + channelOrder.length) % channelOrder.length;
+      var mode = channelOrder[currentChannel];
+      var content = consoleCopy[mode];
+      screenKicker.textContent = content.kicker;
+      screenStatus.textContent = content.status;
+      screenHeading.textContent = content.heading;
+      screenCopy.textContent = content.copy;
+      remoteReadout.textContent = String(currentChannel + 1).padStart(2, "0") + " / 04";
+      remoteChannel.textContent = content.label;
+      channelButtons[0].setAttribute("aria-label", "Previous channel: " + consoleCopy[channelOrder[(currentChannel + 3) % 4]].label);
+      channelButtons[1].setAttribute("aria-label", "Next channel: " + consoleCopy[channelOrder[(currentChannel + 1) % 4]].label);
+    }
+
+    function clearBootTimers() {
+      window.clearTimeout(bootHoldTimer);
+      window.clearTimeout(bootFinishTimer);
+    }
+
+    function bootConsole() {
+      clearBootTimers();
+      currentChannel = 0;
+      renderChannel(currentChannel);
+      quantumConsole.classList.remove("is-off", "is-boot-fading");
+      quantumConsole.classList.add("is-booting");
+      powerButton.setAttribute("aria-pressed", "true");
+      powerButton.setAttribute("aria-label", "Turn Quantum terminal off");
+      screenStatus.textContent = "boot sequence";
+      setChannelControlsDisabled(true);
+      bootHoldTimer = window.setTimeout(function () {
+        quantumConsole.classList.add("is-boot-fading");
+        bootFinishTimer = window.setTimeout(function () {
+          quantumConsole.classList.remove("is-booting", "is-boot-fading");
+          screenStatus.textContent = consoleCopy[channelOrder[currentChannel]].status;
+          setChannelControlsDisabled(false);
+        }, reduced ? 20 : 1500);
+      }, 2000);
+    }
+
+    channelButtons.forEach(function (button) {
       button.addEventListener("click", function () {
-        var mode = button.getAttribute("data-console-mode");
-        var content = consoleCopy[mode];
-        if (!content) return;
-        quantumConsole.classList.remove("is-off");
-        powerButton.setAttribute("aria-pressed", "true");
-        modeButtons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
-        screenKicker.textContent = content.kicker;
-        screenStatus.textContent = content.status;
-        screenHeading.textContent = content.heading;
-        screenCopy.textContent = content.copy;
-        remoteReadout.textContent = content.readout;
-        powerButton.setAttribute("aria-label", "Turn Quantum terminal off");
+        if (quantumConsole.classList.contains("is-off") || quantumConsole.classList.contains("is-booting")) return;
+        renderChannel(currentChannel + Number(button.getAttribute("data-console-step")));
       });
     });
     powerButton.addEventListener("click", function () {
-      var isOff = quantumConsole.classList.toggle("is-off");
-      powerButton.setAttribute("aria-pressed", String(!isOff));
-      powerButton.setAttribute("aria-label", isOff ? "Turn Quantum terminal on" : "Turn Quantum terminal off");
-      if (isOff) screenStatus.textContent = "power down";
-      else {
-        var activeMode = quantumConsole.querySelector('[data-console-mode][aria-pressed="true"]');
-        var activeContent = activeMode && consoleCopy[activeMode.getAttribute("data-console-mode")];
-        screenStatus.textContent = activeContent ? activeContent.status : "signal live";
+      if (quantumConsole.classList.contains("is-off")) {
+        bootConsole();
+        return;
       }
+      clearBootTimers();
+      quantumConsole.classList.remove("is-booting", "is-boot-fading");
+      quantumConsole.classList.add("is-off");
+      powerButton.setAttribute("aria-pressed", "false");
+      powerButton.setAttribute("aria-label", "Turn Quantum terminal on");
+      screenStatus.textContent = "power down";
+      setChannelControlsDisabled(true);
     });
+
+    if (bootLayer) bootConsole();
   }
 
   /* Curved signal cables move left to right behind the process information. */

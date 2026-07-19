@@ -171,7 +171,6 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
 }
 .signal-hero-copy { position: relative; z-index: 4; }
 .signal-hero-copy .display-xl { font-size: clamp(42px, 4.7vw, 74px); }
-.signal-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-6); }
 .signal-proof {
   display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
   margin-top: var(--space-6); color: var(--text-muted); font: 500 12px/1.4 var(--font-ui); letter-spacing: .04em;
@@ -354,6 +353,15 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   width: 100%; min-height: 0; height: auto; padding: clamp(22px, 3vw, 44px); display: flex; flex-direction: column;
   border-radius: 34px / 24px;
 }
+.console-boot {
+  position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: clamp(28px, 6vw, 90px);
+  border-radius: inherit; background: #fff; opacity: 0; visibility: hidden; pointer-events: none;
+}
+.console-boot img { width: min(76%, 820px); max-height: 72%; object-fit: contain; }
+.signal-hero.is-booting .console-boot { opacity: 1; visibility: visible; }
+.signal-hero.is-booting.is-boot-fading .console-boot {
+  opacity: 0; visibility: visible; transition: opacity 1500ms cubic-bezier(.22,1,.36,1);
+}
 .terminal-screen-grid {
   flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(300px, .62fr);
   gap: clamp(30px, 5vw, 86px); padding: clamp(20px, 3vh, 34px) 0 18px;
@@ -367,7 +375,6 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
 .signal-hero .computer-screen p {
   max-width: 55ch; margin-top: clamp(14px, 2vh, 22px); color: var(--q-neutral-300); font: 400 clamp(15px, 1.25vw, 19px)/1.5 var(--font-body);
 }
-.signal-hero .signal-actions { margin-top: clamp(18px, 3vh, 30px); }
 .screen-access {
   display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: auto; padding-top: 20px;
   color: var(--text-muted); font: 600 10px/1.3 var(--font-ui); letter-spacing: .08em; text-transform: lowercase;
@@ -400,15 +407,24 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
 .computer-output i { width: 18px; height: 10px; border: 2px solid #080b0c; border-radius: 3px 3px 7px 7px; background: #1a2020; }
 .signal-hero .computer-id { display: grid; }
 .signal-hero .signal-remote {
-  position: absolute; z-index: 7; top: auto; right: auto; bottom: 9px; left: 50%; width: min(430px, 42vw); padding: 10px 12px;
+  position: absolute; z-index: 7; top: auto; right: auto; bottom: 9px; left: 50%; width: min(310px, 34vw); padding: 10px 12px;
   transform: translateX(-50%); border-radius: 14px; box-shadow: 9px 12px 0 rgba(0,0,0,.2), 0 20px 44px rgba(0,0,0,.44);
 }
 .signal-hero .signal-remote::after { display: none; }
 .signal-hero .remote-head { margin-bottom: 7px; }
-.signal-hero .remote-modes { grid-template-columns: repeat(4, 1fr); }
-.signal-hero .console-mode { min-height: 42px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px; }
-.signal-hero .console-mode span { display: none; }
-.signal-hero.is-off .console-screen-content, .signal-hero.is-off .console-logo, .signal-hero.is-off .signal-actions,
+.remote-arrows { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 9px; align-items: stretch; }
+.console-arrow {
+  min-height: 46px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.13); border-radius: 10px;
+  background: #111617; color: #fff; cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+}
+.console-arrow svg { width: 21px; height: 21px; }
+.console-arrow:hover, .console-arrow:focus-visible { color: var(--q-magenta-soft); border-color: var(--q-magenta-soft); background: rgba(216,43,114,.12); box-shadow: var(--shadow-focus); outline: none; }
+.console-arrow:disabled { opacity: .35; cursor: wait; }
+.remote-channel-status { min-width: 0; display: grid; place-content: center; gap: 4px; text-align: center; border: 1px solid rgba(240,107,160,.25); border-radius: 10px; background: #0d1112; }
+.remote-channel-status span { color: var(--text-muted); font: 600 8px/1 var(--font-ui); letter-spacing: .13em; text-transform: lowercase; }
+.remote-channel-status strong { overflow: hidden; color: #fff; font: 700 11px/1.1 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+.signal-hero.is-off .console-screen-content, .signal-hero.is-off .console-logo,
 .signal-hero.is-off .screen-access, .signal-hero.is-off .terminal-intelligence, .signal-hero.is-off .screen-bottom-bar { opacity: 0; transform: translateY(5px); }
 .signal-hero.is-off .computer-screen::before {
   content: "terminal offline"; position: absolute; inset: 0; display: grid; place-items: center; z-index: 5;
@@ -443,7 +459,7 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .terminal-screen-grid { grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 28px; }
   .signal-hero .computer-screen h1 { font-size: clamp(38px, 5.7vw, 62px); }
   .terminal-evidence div { min-height: 88px; padding: 14px; }
-  .signal-hero .signal-remote { width: min(390px, 46vw); }
+  .signal-hero .signal-remote { width: min(300px, 42vw); }
 }
 @media (max-width: 780px) {
   .signal-hero { height: auto; min-height: 100svh; padding: calc(var(--header-height) + 12px) 8px 0; }
@@ -456,8 +472,6 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .signal-hero .console-screen-content { margin-top: 16px; }
   .signal-hero .computer-screen h1 { max-width: 13ch; font-size: clamp(34px, 10.5vw, 48px); }
   .signal-hero .computer-screen p { margin-top: 12px; font-size: 14px; line-height: 1.42; }
-  .signal-hero .signal-actions { margin-top: 16px; }
-  .signal-hero .signal-actions .btn { padding: 10px 17px; font-size: 12px; }
   .screen-access { margin-top: 16px; padding-top: 0; }
   .screen-access > span:first-child { display: none; }
   .screen-access .signal-proof-logos img { width: 48px; height: 25px; }
@@ -483,11 +497,9 @@ mark { background: none; color: var(--q-magenta-soft); font-weight: var(--weight
   .signal-hero .computer-screen { padding: 17px; }
   .signal-hero .computer-screen h1 { font-size: clamp(32px, 9.7vw, 41px); }
   .signal-hero .computer-screen p { font-size: 13px; }
-  .signal-hero .signal-actions { gap: 8px; }
-  .signal-hero .signal-actions .btn { padding: 9px 13px; }
   .signal-hero .computer-id { display: none; }
   .signal-hero .signal-remote { padding: 9px; }
-  .signal-hero .console-mode { min-height: 38px; font-size: 10px; }
+  .console-arrow { min-height: 42px; }
 }
 
 /* Home: the original POC Playground video stays visible until Who we are. */
