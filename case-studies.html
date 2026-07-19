@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case studies — Quantum-hub</title>
+<meta name="description" content="Explore Quantum-hub’s supplied POC catalogue by startup, partner site, and sector, with original-site sources shown where available.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/quantum-logo.svg">
+<link rel="canonical" href="https://quantum-hub.com/case-studies.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Case studies — Quantum-hub">
+<meta property="og:description" content="Explore Quantum-hub’s supplied POC catalogue by startup, partner site, and sector, with original-site sources shown where available.">
+<meta property="og:url" content="https://quantum-hub.com/case-studies.html">
+<meta property="og:image" content="https://quantum-hub.com/assets/quantum-logo.svg">
+<meta name="twitter:card" content="summary">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo-tile" href="index.html" aria-label="Quantum-hub home">
+      <img src="assets/quantum-logo.svg" alt="Quantum-hub">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="for-partners.html">Our partners</a>
+      <a href="for-startups.html">For startups</a>
+      <a href="spark.html">SPARK</a>
+      <span class="explore">
+        <a href="#" data-explore-toggle aria-expanded="false" aria-haspopup="true" class="active">Explore</a>
+        <div class="explore-panel" role="menu">
+          <div>
+            <a href="industries.html" role="menuitem">Industries</a>
+            <a href="case-studies.html" role="menuitem" class="active">Case studies</a>
+            <a href="about.html" role="menuitem">About</a>
+            <a href="news.html" role="menuitem">News</a>
+          </div>
+          <a class="explore-feature" href="case-study-actasys.html">Featured: Actasys — sensor cleaning proven at speed</a>
+        </div>
+      </span>
+    </nav>
+    <button class="utility-btn" type="button" aria-label="Change language"><img class="language-flag" src="assets/flags/gb.png" alt=""> EN</button>
+    <a class="btn btn--primary btn--sm" href="contact.html">Contact us</a>
+  </div>
+</header>
+
+<main>
+
+<!-- 1 · HERO -->
+<section class="hero" style="min-height:42vh;">
+  <div class="container reveal">
+    <span class="eyebrow">from the playground</span>
+    <h1 class="display-xl">The POC catalogue</h1>
+    <p class="lede" style="margin-top: var(--space-4);">Explore the collaborations supplied for this catalogue. Where public technical detail exists, it is shown; elsewhere, the pairing is preserved <em>without inventing an outcome</em>.</p>
+  </div>
+</section>
+
+<!-- 2 · FEATURED VIDEO CASE — full-screen takeover moment -->
+<div class="video-moment">
+  <div class="vm-sticky">
+    <div class="vm-frame">
+      <video data-loop autoplay muted loop playsinline preload="auto" poster="assets/media/poc-playground-original.png" aria-label="The POC Playground — video tour">
+        <source src="assets/poc-playground.mp4" type="video/mp4">
+      </video>
+      <div class="vm-caption">
+        <h2>The POC Playground</h2>
+        <p>Our own beta site — where partner industries and startup technologies meet under real operating conditions.</p>
+        <a class="btn btn--primary btn--sm" href="case-study-actasys.html" style="margin-top: var(--space-3);">Read a case</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3 · DRIFTING POC GALLERY -->
+<section class="section drift-gallery-section">
+  <div class="container">
+    <div class="reveal drift-gallery-heading">
+      <span class="eyebrow">POCs from the playground</span>
+      <h2 class="heading">Drag through the catalogue</h2>
+      <p class="lede" style="margin-top: var(--space-3);">Drag, swipe, search, or use the arrow keys to explore the supplied POC catalogue by sector.</p>
+    </div>
+    <div class="drift-controls reveal" style="margin-top: var(--space-5);">
+      <label class="poc-search">
+        <span class="sr-only">Search by startup or partner</span>
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input type="search" data-poc-search autocomplete="off" placeholder="Search startup or partner" aria-controls="poc-drift-track">
+      </label>
+      <div class="drift-toolbar">
+        <div class="drift-filters" role="group" aria-label="Filter POCs by sector">
+          <button class="tag-chip selected" data-filter="all" type="button">All</button>
+          <button class="tag-chip" data-filter="automotive" type="button"><span class="sector-dot sector-dot--automotive"></span> Automotive</button>
+          <button class="tag-chip" data-filter="logistics" type="button"><span class="sector-dot sector-dot--logistics"></span> Logistics</button>
+          <button class="tag-chip" data-filter="industry" type="button"><span class="sector-dot sector-dot--industry"></span> Industry 4.0</button>
+          <button class="tag-chip" data-filter="energy" type="button"><span class="sector-dot sector-dot--energy"></span> Energy</button>
+        </div>
+        <span class="drift-instruction">Drag or swipe &middot; arrow keys also work</span>
+      </div>
+      <p class="poc-result-count" data-poc-result-count role="status" aria-live="polite">Loading catalogue&hellip;</p>
+      <p class="poc-catalogue-note">Sector tags follow the partner or site context when no category was supplied. Original-site media appears only where a match was found; other cards use typographic identifiers.</p>
+    </div>
+  </div>
+
+  <div class="drift-viewport" data-drift-gallery data-poc-catalogue tabindex="0" role="region" aria-label="Drifting POC gallery" aria-busy="true">
+    <div class="drift-track" id="poc-drift-track"></div>
+    <p class="drift-empty" role="status" hidden>No supplied records match this search or filter.</p>
+    <noscript><p class="drift-empty">JavaScript is required to load the full POC catalogue.</p></noscript>
+  </div>
+</section>
+
+<!-- 4 · CONVERSION -->
+<section class="section surface-inverse section--compressed">
+  <div class="container convert reveal">
+    <h2>Want your technology on this page?</h2>
+    <a class="btn btn--primary" href="spark.html">Apply to SPARK</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="logo-tile" href="index.html" aria-label="Quantum-hub home" style="width:100px;height:36px;">
+        <img src="assets/quantum-logo.svg" alt="Quantum-hub">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="for-partners.html">Our partners</a><a href="for-startups.html">For startups</a>
+        <a href="spark.html">SPARK</a><a href="industries.html">Industries</a>
+        <a href="case-studies.html">Case studies</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </nav>
+      <a href="https://www.linkedin.com/company/quantum-hub/" aria-label="Quantum-hub on LinkedIn"><i data-lucide="linkedin" style="width:20px;height:20px;"></i></a>
+    </div>
+    <p class="footer-legal">
+      <a href="accessibility.html">Accessibility</a> · <a href="cookies.html">Cookies</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+      &nbsp;|&nbsp; Quantum © <span id="y"></span> · T.L.G-T.S Technology LTD
+    </p>
+  </div>
+</footer>
+
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+<script src="js/i18n-runtime.js" defer></script>
+<script src="js/poc-catalogue.js" defer></script>
+<script src="js/drifting-gallery.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>

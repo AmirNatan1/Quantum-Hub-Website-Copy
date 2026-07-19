@@ -1,0 +1,4 @@
+# Unreferenced raw video duplicates exceed or approach GitHub's normal file limit.
+# The optimized, website-used files remain tracked in assets/.
+assets/Actasys video.mp4
+assets/poc-playground.mp4.mp4

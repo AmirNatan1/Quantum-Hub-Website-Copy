@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Quantum-hub</title>
+<meta name="description" content="Tell us what you're working on.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/quantum-logo.svg">
+<link rel="canonical" href="https://quantum-hub.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — Quantum-hub">
+<meta property="og:description" content="Tell us what you're working on.">
+<meta property="og:url" content="https://quantum-hub.com/contact.html">
+<meta property="og:image" content="https://quantum-hub.com/assets/quantum-logo.svg">
+<meta name="twitter:card" content="summary">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js" defer></script>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo-tile" href="index.html" aria-label="Quantum-hub home">
+      <img src="assets/quantum-logo.svg" alt="Quantum-hub">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="for-partners.html">Our partners</a>
+      <a href="for-startups.html">For startups</a>
+      <a href="spark.html">SPARK</a>
+      <span class="explore">
+        <a href="#" data-explore-toggle aria-expanded="false" aria-haspopup="true">Explore</a>
+        <div class="explore-panel" role="menu">
+          <div>
+            <a href="industries.html" role="menuitem">Industries</a>
+            <a href="case-studies.html" role="menuitem">Case studies</a>
+            <a href="about.html" role="menuitem">About</a>
+            <a href="news.html" role="menuitem">News</a>
+          </div>
+          <a class="explore-feature" href="case-studies.html">Featured: the POC Playground</a>
+        </div>
+      </span>
+    </nav>
+    <button class="utility-btn" type="button" aria-label="Change language"><img class="language-flag" src="assets/flags/gb.png" alt=""> EN</button>
+    <!-- no Contact pill — we're here -->
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="min-height:78vh; align-items:flex-start; padding-top: calc(var(--header-height) + var(--space-8));">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">contact us</span>
+      <h1 class="display-l">Tell us what you're working on</h1>
+    </div>
+    <div class="contact-grid reveal">
+
+      <!-- LEFT: direct channels -->
+      <div class="card contact-card contact-details">
+          <h3 style="font-size:16px;"><i data-lucide="mail" style="width:16px;height:16px;vertical-align:-3px;"></i> Email</h3>
+          <p style="font-family: var(--font-ui); font-size:15px; margin-top: var(--space-1);"><a href="mailto:intern@quantum-hub.com">intern@quantum-hub.com</a></p>
+          <h3 style="font-size:16px; margin-top: var(--space-5);"><i data-lucide="map-pin" style="width:16px;height:16px;vertical-align:-3px;"></i> Visit</h3>
+          <p style="font-family: var(--font-ui); font-size:15px; margin-top: var(--space-1);">Arik Einstein 3, 8th Fl., Herzliya</p>
+          <h3 style="font-size:16px; margin-top: var(--space-5);"><i data-lucide="linkedin" style="width:16px;height:16px;vertical-align:-3px;"></i> LinkedIn</h3>
+          <p style="font-family: var(--font-ui); font-size:15px; margin-top: var(--space-1);"><a href="https://www.linkedin.com/company/quantum-hub/" target="_blank" rel="noopener">Quantum-hub on LinkedIn →</a></p>
+      </div>
+
+      <!-- RIGHT: email + message only -->
+      <div class="card contact-card">
+        <form class="field" action="https://formsubmit.co/ajax/intern@quantum-hub.com" method="POST">
+          <input type="hidden" name="_subject" value="New website contact message">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="submission_type" value="Website contact form">
+          <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="c-email">Email</label>
+          <input id="c-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="7" placeholder="What are you working on, and how can we help?" required></textarea>
+          <label style="font-weight:400; display:flex; gap:10px; align-items:flex-start; margin-top: var(--space-4); color: var(--q-neutral-300);">
+            <input type="checkbox" name="privacy_consent" value="agreed" required style="width:auto; height:auto; margin-top:4px;"> <span style="font-size:13px;">I agree to the <a href="privacy.html">privacy policy</a></span>
+          </label>
+          <button class="btn btn--primary" type="submit" style="margin-top: var(--space-4);">Send message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section surface-subtle" id="book">
+  <div class="container reveal">
+    <span class="eyebrow">book a meeting</span>
+    <h2 class="heading">Startup introduction meetings</h2>
+    <p style="margin-top:var(--space-3);max-width:60ch;">Startups can choose an available time directly once the host calendar is connected.</p>
+    <div class="calendar-shell" data-calendar aria-label="Book a meeting with Quantum-hub"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="logo-tile" href="index.html" aria-label="Quantum-hub home" style="width:100px;height:36px;">
+        <img src="assets/quantum-logo.svg" alt="Quantum-hub">
+      </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="for-partners.html">Our partners</a><a href="for-startups.html">For startups</a>
+        <a href="spark.html">SPARK</a><a href="industries.html">Industries</a>
+        <a href="case-studies.html">Case studies</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </nav>
+      <a href="https://www.linkedin.com/company/quantum-hub/" aria-label="Quantum-hub on LinkedIn"><i data-lucide="linkedin" style="width:20px;height:20px;"></i></a>
+    </div>
+    <p class="footer-legal">
+      <a href="accessibility.html">Accessibility</a> · <a href="cookies.html">Cookies</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+      &nbsp;|&nbsp; Quantum © <span id="y"></span> · T.L.G-T.S Technology LTD
+    </p>
+  </div>
+</footer>
+
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+<script src="js/i18n-runtime.js" defer></script>
+<script src="js/site-config.js" defer></script>
+<script src="js/calendar.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
